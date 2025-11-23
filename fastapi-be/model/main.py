@@ -16,10 +16,9 @@ def gpt_5():
     return ChatOpenAI(
         model="gpt-5",
         temperature=0.0,
-        max_tokens=750,  # Reduced from 1000 to 750
         api_key=api_key,
-        max_retries=6,  # Increased retries for rate limit handling with exponential backoff
-        timeout=60.0,  # Increased timeout
+        max_retries=6,
+        timeout=60.0, 
     )
 
 def gpt_4o_small():
