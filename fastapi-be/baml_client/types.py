@@ -77,8 +77,12 @@ class TestType(str, Enum):
     E2e = "E2e"
 
 # #########################################################################
-# Generated classes (7)
+# Generated classes (8)
 # #########################################################################
+
+class InputTypeGenerationSteps(BaseModel):
+    Frontend: typing.List[str]
+    Backend: typing.List[str]
 
 class NextJSComponentGeneratorOutput(BaseModel):
     componentType: ComponentType

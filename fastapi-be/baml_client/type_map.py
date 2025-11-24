@@ -16,6 +16,9 @@ from . import stream_types
 
 type_map = {
 
+    "types.InputTypeGenerationSteps": types.InputTypeGenerationSteps,
+    "stream_types.InputTypeGenerationSteps": stream_types.InputTypeGenerationSteps,
+
     "types.NextJSComponentGeneratorOutput": types.NextJSComponentGeneratorOutput,
     "stream_types.NextJSComponentGeneratorOutput": stream_types.NextJSComponentGeneratorOutput,
 

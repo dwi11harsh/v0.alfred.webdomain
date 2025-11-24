@@ -23,8 +23,12 @@ class StreamState(BaseModel, typing.Generic[StreamStateValueT]):
     value: StreamStateValueT
     state: typing_extensions.Literal["Pending", "Incomplete", "Complete"]
 # #########################################################################
-# Generated classes (7)
+# Generated classes (8)
 # #########################################################################
+
+class InputTypeGenerationSteps(BaseModel):
+    Frontend: typing.List[str]
+    Backend: typing.List[str]
 
 class NextJSComponentGeneratorOutput(BaseModel):
     componentType: typing.Optional[types.ComponentType] = None

@@ -161,7 +161,7 @@ class BamlSyncClient:
                 "user_prompt": user_prompt,
             })
             return typing.cast(types.NodeProjectStructure, result.cast_to(types, types, stream_types, False, __runtime__))
-    def PlanNextjsProjectGenerationSteps(self, user_prompt: str,
+    def PlanNextjsProjectGenerationSteps(self, user_prompt: types.InputTypeGenerationSteps,
         baml_options: BamlCallOptions = {},
     ) -> types.NextjsProjectStructure:
         # Check if on_tick is provided
@@ -258,7 +258,7 @@ class BamlStreamClient:
           lambda x: typing.cast(types.NodeProjectStructure, x.cast_to(types, types, stream_types, False, __runtime__)),
           ctx,
         )
-    def PlanNextjsProjectGenerationSteps(self, user_prompt: str,
+    def PlanNextjsProjectGenerationSteps(self, user_prompt: types.InputTypeGenerationSteps,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.BamlSyncStream[stream_types.NextjsProjectStructure, types.NextjsProjectStructure]:
         ctx, result = self.__options.merge_options(baml_options).create_sync_stream(function_name="PlanNextjsProjectGenerationSteps", args={
@@ -325,7 +325,7 @@ class BamlHttpRequestClient:
             "user_prompt": user_prompt,
         }, mode="request")
         return result
-    def PlanNextjsProjectGenerationSteps(self, user_prompt: str,
+    def PlanNextjsProjectGenerationSteps(self, user_prompt: types.InputTypeGenerationSteps,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
         result = self.__options.merge_options(baml_options).create_http_request_sync(function_name="PlanNextjsProjectGenerationSteps", args={
@@ -382,7 +382,7 @@ class BamlHttpStreamRequestClient:
             "user_prompt": user_prompt,
         }, mode="stream")
         return result
-    def PlanNextjsProjectGenerationSteps(self, user_prompt: str,
+    def PlanNextjsProjectGenerationSteps(self, user_prompt: types.InputTypeGenerationSteps,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
         result = self.__options.merge_options(baml_options).create_http_request_sync(function_name="PlanNextjsProjectGenerationSteps", args={

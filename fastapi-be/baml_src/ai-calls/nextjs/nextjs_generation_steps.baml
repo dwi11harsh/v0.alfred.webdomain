@@ -1,5 +1,9 @@
+class InputTypeGenerationSteps {
+    Frontend string[]
+    Backend string[]
+}
 
-function PlanNextjsProjectGenerationSteps (user_prompt:string) -> NextjsProjectStructure {
+function PlanNextjsProjectGenerationSteps (user_prompt:InputTypeGenerationSteps) -> NextjsProjectStructure {
     client Gpt4o
     
     prompt #"
