@@ -20,7 +20,7 @@ from .globals import DO_NOT_USE_DIRECTLY_UNLESS_YOU_KNOW_WHAT_YOURE_DOING_RUNTIM
 class TypeBuilder(type_builder.TypeBuilder):
     def __init__(self):
         super().__init__(classes=set(
-          ["NextJSComponentGeneratorOutput","NextJSProjectComponent","NextjsProjectStructure","NodeJSProjectComponent","NodeJSRouteGeneratorOutput","NodeProjectStructure",]
+          ["NextJSComponentGeneratorOutput","NextJSProjectComponent","NextjsProjectStructure","NodeJSProjectComponent","NodeJSRouteGeneratorOutput","NodeProjectStructure","PreprocessPromptOPFormat",]
         ), enums=set(
           ["AnalyticsProvider","CommandType","ComponentType","DesignSystem","Framework","TestType",]
         ), runtime=DO_NOT_USE_DIRECTLY_UNLESS_YOU_KNOW_WHAT_YOURE_DOING_RUNTIME)
@@ -55,7 +55,7 @@ class TypeBuilder(type_builder.TypeBuilder):
 
 
     # #########################################################################
-    # Generated classes 6
+    # Generated classes 7
     # #########################################################################
 
     @property
@@ -81,6 +81,10 @@ class TypeBuilder(type_builder.TypeBuilder):
     @property
     def NodeProjectStructure(self) -> "NodeProjectStructureViewer":
         return NodeProjectStructureViewer(self)
+
+    @property
+    def PreprocessPromptOPFormat(self) -> "PreprocessPromptOPFormatViewer":
+        return PreprocessPromptOPFormatViewer(self)
 
 
 
@@ -390,7 +394,7 @@ class TestTypeValues:
 
 
 # #########################################################################
-# Generated classes 6
+# Generated classes 7
 # #########################################################################
 
 class NextJSComponentGeneratorOutputAst:
@@ -755,6 +759,49 @@ class NodeProjectStructureProperties:
     @property
     def package_dependencies(self) -> type_builder.ClassPropertyViewer:
         return type_builder.ClassPropertyViewer(self.__bldr.property("package_dependencies"))
+    
+    
+
+
+class PreprocessPromptOPFormatAst:
+    def __init__(self, tb: type_builder.TypeBuilder):
+        _tb = tb._tb # type: ignore (we know how to use this private attribute)
+        self._bldr = _tb.class_("PreprocessPromptOPFormat")
+        self._properties: typing.Set[str] = set([  "Frontend",  "Backend",  ])
+        self._props = PreprocessPromptOPFormatProperties(self._bldr, self._properties)
+
+    def type(self) -> baml_py.FieldType:
+        return self._bldr.field()
+
+    @property
+    def props(self) -> "PreprocessPromptOPFormatProperties":
+        return self._props
+
+
+class PreprocessPromptOPFormatViewer(PreprocessPromptOPFormatAst):
+    def __init__(self, tb: type_builder.TypeBuilder):
+        super().__init__(tb)
+
+    
+    def list_properties(self) -> typing.List[typing.Tuple[str, type_builder.ClassPropertyViewer]]:
+        return [(name, type_builder.ClassPropertyViewer(self._bldr.property(name))) for name in self._properties]
+    
+
+
+class PreprocessPromptOPFormatProperties:
+    def __init__(self, bldr: baml_py.ClassBuilder, properties: typing.Set[str]):
+        self.__bldr = bldr
+        self.__properties = properties # type: ignore (we know how to use this private attribute) # noqa: F821
+
+    
+    
+    @property
+    def Frontend(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("Frontend"))
+    
+    @property
+    def Backend(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("Backend"))
     
     
 

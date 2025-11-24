@@ -34,6 +34,9 @@ type_map = {
     "types.NodeProjectStructure": types.NodeProjectStructure,
     "stream_types.NodeProjectStructure": stream_types.NodeProjectStructure,
 
+    "types.PreprocessPromptOPFormat": types.PreprocessPromptOPFormat,
+    "stream_types.PreprocessPromptOPFormat": stream_types.PreprocessPromptOPFormat,
+
 
     "types.AnalyticsProvider": types.AnalyticsProvider,
 

@@ -177,7 +177,7 @@ class BamlSyncClient:
             return typing.cast(types.NextjsProjectStructure, result.cast_to(types, types, stream_types, False, __runtime__))
     def PreprocessUserPrompt(self, user_prompt: str,
         baml_options: BamlCallOptions = {},
-    ) -> str:
+    ) -> types.PreprocessPromptOPFormat:
         # Check if on_tick is provided
         if 'on_tick' in baml_options:
             stream = self.stream.PreprocessUserPrompt(user_prompt=user_prompt,
@@ -188,7 +188,7 @@ class BamlSyncClient:
             result = self.__options.merge_options(baml_options).call_function_sync(function_name="PreprocessUserPrompt", args={
                 "user_prompt": user_prompt,
             })
-            return typing.cast(str, result.cast_to(types, types, stream_types, False, __runtime__))
+            return typing.cast(types.PreprocessPromptOPFormat, result.cast_to(types, types, stream_types, False, __runtime__))
     
 
 
@@ -272,14 +272,14 @@ class BamlStreamClient:
         )
     def PreprocessUserPrompt(self, user_prompt: str,
         baml_options: BamlCallOptions = {},
-    ) -> baml_py.BamlSyncStream[str, str]:
+    ) -> baml_py.BamlSyncStream[stream_types.PreprocessPromptOPFormat, types.PreprocessPromptOPFormat]:
         ctx, result = self.__options.merge_options(baml_options).create_sync_stream(function_name="PreprocessUserPrompt", args={
             "user_prompt": user_prompt,
         })
-        return baml_py.BamlSyncStream[str, str](
+        return baml_py.BamlSyncStream[stream_types.PreprocessPromptOPFormat, types.PreprocessPromptOPFormat](
           result,
-          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, True, __runtime__)),
-          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, False, __runtime__)),
+          lambda x: typing.cast(stream_types.PreprocessPromptOPFormat, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(types.PreprocessPromptOPFormat, x.cast_to(types, types, stream_types, False, __runtime__)),
           ctx,
         )
     

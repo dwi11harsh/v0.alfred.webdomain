@@ -92,3 +92,8 @@ class NodeJSProjectComponent {
     error_handling string @description("How errors should be handled")
     example_usage string @description("Example of how this would be used, return empty string if its not needed")
 }
+
+class PreprocessPromptOPFormat {
+    Frontend string[] @description("list of frontend guidelines")
+    Backend string[] @description("list of backend guidelines")
+}

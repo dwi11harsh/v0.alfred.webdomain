@@ -62,9 +62,9 @@ class LlmResponseParser:
 
     def PreprocessUserPrompt(
         self, llm_response: str, baml_options: BamlCallOptions = {},
-    ) -> str:
+    ) -> types.PreprocessPromptOPFormat:
         result = self.__options.merge_options(baml_options).parse_response(function_name="PreprocessUserPrompt", llm_response=llm_response, mode="request")
-        return typing.cast(str, result)
+        return typing.cast(types.PreprocessPromptOPFormat, result)
 
     
 
@@ -112,8 +112,8 @@ class LlmStreamParser:
 
     def PreprocessUserPrompt(
         self, llm_response: str, baml_options: BamlCallOptions = {},
-    ) -> str:
+    ) -> stream_types.PreprocessPromptOPFormat:
         result = self.__options.merge_options(baml_options).parse_response(function_name="PreprocessUserPrompt", llm_response=llm_response, mode="stream")
-        return typing.cast(str, result)
+        return typing.cast(stream_types.PreprocessPromptOPFormat, result)
 
     

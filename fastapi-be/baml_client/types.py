@@ -77,7 +77,7 @@ class TestType(str, Enum):
     E2e = "E2e"
 
 # #########################################################################
-# Generated classes (6)
+# Generated classes (7)
 # #########################################################################
 
 class NextJSComponentGeneratorOutput(BaseModel):
@@ -130,6 +130,10 @@ class NodeJSRouteGeneratorOutput(BaseModel):
 class NodeProjectStructure(BaseModel):
     components: typing.List["NextJSProjectComponent"]
     package_dependencies: typing.List[str]
+
+class PreprocessPromptOPFormat(BaseModel):
+    Frontend: typing.List[str]
+    Backend: typing.List[str]
 
 # #########################################################################
 # Generated type aliases (0)

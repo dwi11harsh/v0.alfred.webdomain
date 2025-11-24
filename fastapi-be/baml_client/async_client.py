@@ -171,7 +171,7 @@ class BamlAsyncClient:
             return typing.cast(types.NextjsProjectStructure, result.cast_to(types, types, stream_types, False, __runtime__))
     async def PreprocessUserPrompt(self, user_prompt: str,
         baml_options: BamlCallOptions = {},
-    ) -> str:
+    ) -> types.PreprocessPromptOPFormat:
         # Check if on_tick is provided
         if 'on_tick' in baml_options:
             # Use streaming internally when on_tick is provided
@@ -183,7 +183,7 @@ class BamlAsyncClient:
             result = await self.__options.merge_options(baml_options).call_function_async(function_name="PreprocessUserPrompt", args={
                 "user_prompt": user_prompt,
             })
-            return typing.cast(str, result.cast_to(types, types, stream_types, False, __runtime__))
+            return typing.cast(types.PreprocessPromptOPFormat, result.cast_to(types, types, stream_types, False, __runtime__))
     
 
 
@@ -267,14 +267,14 @@ class BamlStreamClient:
         )
     def PreprocessUserPrompt(self, user_prompt: str,
         baml_options: BamlCallOptions = {},
-    ) -> baml_py.BamlStream[str, str]:
+    ) -> baml_py.BamlStream[stream_types.PreprocessPromptOPFormat, types.PreprocessPromptOPFormat]:
         ctx, result = self.__options.merge_options(baml_options).create_async_stream(function_name="PreprocessUserPrompt", args={
             "user_prompt": user_prompt,
         })
-        return baml_py.BamlStream[str, str](
+        return baml_py.BamlStream[stream_types.PreprocessPromptOPFormat, types.PreprocessPromptOPFormat](
           result,
-          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, True, __runtime__)),
-          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, False, __runtime__)),
+          lambda x: typing.cast(stream_types.PreprocessPromptOPFormat, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(types.PreprocessPromptOPFormat, x.cast_to(types, types, stream_types, False, __runtime__)),
           ctx,
         )
     

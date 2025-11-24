@@ -1,8 +1,8 @@
-function PreprocessUserPrompt (user_prompt: string) -> string {
+function PreprocessUserPrompt (user_prompt: string) -> PreprocessPromptOPFormat {
     client Gpt4o
     prompt #"
         {{_.role("system")}}
-        You are an expert prompt engineer. Break down the user's raw prompt into a structured, detailed prompt that:
+        You are an expert prompt engineer. Break down the user's raw prompt into a structured format that:
         - Clarifies ambiguous requirements
         - Extracts explicit features and functionality
         - Identifies design preferences (if mentioned)
@@ -10,7 +10,8 @@ function PreprocessUserPrompt (user_prompt: string) -> string {
         - Highlights any constraints or preferences
         - Formats it for use by a NextJS project planning system
         
-        Return a refined, comprehensive prompt that maintains all original requirements but is more structured and clear.
+        IMPORTANT: You must return your response in the exact structured format specified below. Do not return plain text or markdown.
+        
         - Keep in mind that these requirement will be given to a junior web developer who is already experienced so no need to give smaller details
         - Focus your guidelines mainly on the things like
             - the type of frontend design to use
@@ -20,13 +21,16 @@ function PreprocessUserPrompt (user_prompt: string) -> string {
 
         CONSTRAINTS:
         - Generate only 3-5 bullet points for frontend stating key needs
-        - Generate only 3-5 bullet points for backend as well satating key needs
+        - Generate only 3-5 bullet points for backend as well stating key needs
+ 
         
         {{_.role("user")}}
         Original prompt: {{user_prompt}}
         
-        Refined prompt:
+        Break down the prompt into frontend and backend requirements. Return your response in the following format:
 
         {{ctx.output_format}}
+
+        Response:
     "#
 }
