@@ -413,7 +413,7 @@ wheels = [
 
 [[package]]
 name = "e2b"
-version = "2.7.0"
+version = "2.6.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
@@ -427,9 +427,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "wcmatch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9f/28/2d12084d5e597925b90901cdf10e86e528f883fa8c9375a865843e81be47/e2b-2.7.0.tar.gz", hash = "sha256:e276101c017ab4425688a9935a91d79c8ea43fc73bf7089d10028a4b21915016", size = 111287, upload-time = "2025-11-15T22:54:13.261Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a0/3a/30598d867bc12f6ad1edcdaa84d3d5b09e05753c8a14e37e6bbc7f5bb1c1/e2b-2.6.4.tar.gz", hash = "sha256:cd0222b9d28f4770b3ebcc0e300430d188505c4ad2f57dbbc883333b2fb1b422", size = 111716, upload-time = "2025-11-10T12:03:32.701Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6b/14/8a1e26f7ce9793c34ca02279f56f3fa0382f7058f745ae58728ae65d540e/e2b-2.7.0-py3-none-any.whl", hash = "sha256:cc3d0a2def205e3e3e2ac635c59d12f41adea3c32a479e578716e4abcdd8898d", size = 203496, upload-time = "2025-11-15T22:54:11.767Z" },
+    { url = "https://files.pythonhosted.org/packages/de/7d/fbab1a8bbe38fccf1f25ffc568375d7f22c064e1534c83c2d566796690cc/e2b-2.6.4-py3-none-any.whl", hash = "sha256:da239a556195b66fd5aab3c3cd1b2ed07192d8c39b1ae8b3139cc9511a62c132", size = 195355, upload-time = "2025-11-10T12:03:30.743Z" },
 ]
 
 [[package]]
@@ -497,7 +497,7 @@ dependencies = [
 requires-dist = [
     { name = "baml-py", specifier = ">=0.213.0" },
     { name = "deepagents", specifier = ">=0.2.7,<0.3.0" },
-    { name = "e2b", specifier = ">=2.6.4,<3.0.0" },
+    { name = "e2b", specifier = ">=2.6.4,<2.7.0" },
     { name = "e2b-code-interpreter", specifier = ">=2.3.0,<3.0.0" },
     { name = "fastapi", specifier = ">=0.121.1,<0.122.0" },
     { name = "langchain", specifier = ">=1.0.7,<2.0.0" },
